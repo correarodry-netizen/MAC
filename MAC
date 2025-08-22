@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora MAC</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    input, button { font-size: 16px; padding: 6px; margin: 5px; }
+    .resultado { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Calculadora: Restar 1 a una MAC</h2>
+  <label>Ingresá la MAC:</label>
+  <input type="text" id="mac" placeholder="FA:3C:00:1A:2B:9C">
+  <button onclick="restarMac()">Restar 1</button>
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    function restarMac() {
+      let mac = document.getElementById("mac").value.toUpperCase().replace(/:/g, "");
+      if (!/^[0-9A-F]{12}$/.test(mac)) {
+        document.getElementById("resultado").innerText = "⚠️ Ingresá una MAC válida (12 dígitos hex).";
+        return;
+      }
+      let num = BigInt("0x" + mac) - 1n;
+      let nueva = num.toString(16).toUpperCase().padStart(12, "0");
+      let conDosPuntos = nueva.match(/.{1,2}/g).join(":");
+      document.getElementById("resultado").innerText = "MAC -1: " + conDosPuntos;
+    }
+  </script>
+</body>
+</html>
